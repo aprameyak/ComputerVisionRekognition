@@ -1,22 +1,53 @@
 # ComputerVisionRekognition
 
-![AWS SDK](https://img.shields.io/badge/AWS%20SDK-FF9900?logo=amazon-aws&logoColor=white&style=for-the-badge)
-![AWS Rekognition](https://img.shields.io/badge/AWS%20Rekognition-00A1E4?logo=amazon-aws&logoColor=white&style=for-the-badge)
-![AWS S3](https://img.shields.io/badge/AWS%20S3-569A31?logo=amazon-aws&logoColor=white&style=for-the-badge)
+A script that labels objects in an image stored in S3 using AWS Rekognition.
 
-## About
+## Overview
 
-This project is a script that can be run locally to analyze an image file stored within an AWS S3 bucket. It uses the AWS SDK and AWS Rekognition to identify objects and label them with confidence levels.
+ComputerVisionRekognition runs locally and analyzes an image file in an AWS S3 bucket with AWS Rekognition, printing the objects it finds with a confidence score for each.
 
 ## Features
 
-- **AWS Rekognition**: Detects and identifies objects within images stored in an AWS S3 bucket  
-- **Confidence Scores**: Labels each object with a confidence score representing recognition accuracy  
-- **AWS SDK**: Uses the AWS SDK for JavaScript to interact with AWS services  
-- **IAM Permissions**: Requires IAM permissions configured through `aws configure` for secure access  
-- **Local Execution**: Script can be executed locally after AWS CLI is set up
+- Detects objects in images stored in S3
+- Labels each object with a confidence score
+- Uses AWS credentials from the local AWS CLI configuration
+- Runs locally as a single script
 
 ## Tech Stack
 
-- **Backend**: Node.js, AWS SDK, AWS Rekognition  
-- **Cloud Services**: AWS S3, AWS Rekognition, AWS IAM
+- **Language:** Python
+- **Tools:** AWS Rekognition, AWS S3, AWS IAM
+
+## Architecture
+
+A single script, `rekog.py`, that uses the `boto3` Rekognition client to call `detect_labels` on an S3 object and prints the labels.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3
+- AWS CLI configured with `aws configure`
+- An S3 bucket with an image and IAM permissions for S3 and Rekognition
+
+### Installation
+
+```sh
+git clone https://github.com/aprameyak/ComputerVisionRekognition.git
+cd ComputerVisionRekognition
+pip install boto3
+```
+
+### Usage
+
+Set `bucket_name` and `image_file` at the top of `rekog.py`, then run:
+
+```sh
+python rekog.py
+```
+
+The script requests up to 10 labels with a minimum confidence of 80.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
